@@ -43,15 +43,8 @@ npm run build    # dist/ に静的ファイルを出力
 
 ## 公開
 
-### GitHub Pages（現在）
+Cloudflare Pages で https://nakako.dev に公開しています。`main` にプッシュすると自動でビルド・公開されます。
 
-`main` にプッシュすると GitHub Actions（`.github/workflows/deploy.yml`）がビルドして
-https://nakako0281.github.io/MyHomePage/ に公開します。
-
-サイト内のリンクや画像は `src/utils/url.ts` の `u()` を通して書いてください（`/MyHomePage/` 配下でも動くようにするため）。
-
-### Cloudflare（独自ドメインに移すとき）
-
-1. Cloudflare ダッシュボード → Workers & Pages → 作成 → Pages → Git に接続
-2. このリポジトリを選び、フレームワーク: **Astro**、ビルドコマンド `npm run build`、出力先 `dist`
-3. 環境変数 `SITE_URL` に独自ドメイン（例: `https://nakako.dev`）を設定（`BASE_PATH` は不要）
+- ビルドコマンド: `npm run build` / 出力先: `dist`
+- 環境変数: `SITE_URL=https://nakako.dev`、`NODE_VERSION=24`
+- サイト内のリンクや画像は `src/utils/url.ts` の `u()` を通して書く（サブフォルダ配下に置く場合に備えて）
