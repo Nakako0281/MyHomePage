@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { business } from '../data/site';
+---
+
+<Base title="プライバシーポリシー">
+  <section class="page-hero container">
+    <h1 class="en">Privacy</h1>
+    <p class="ja">プライバシーポリシー</p>
+  </section>
+
+  <section class="container">
+    <div class="card prose doc">
+      <p>{business.tradeName}（以下「当方」）は、本Webサイトおよび当方が提供するアプリ・ゲーム（以下「本サービス」）における個人情報の取扱いについて、以下のとおり定めます。</p>
+
+      <h2>1. 取得する情報</h2>
+      <p>お問い合わせの際にご提供いただく氏名・メールアドレス等、および本サービスの利用に伴い自動的に送信される情報（端末情報、利用状況等）を取得することがあります。</p>
+
+      <h2>2. 利用目的</h2>
+      <ul>
+        <li>お問い合わせへの回答・ご連絡のため</li>
+        <li>本サービスの提供・改善のため</li>
+        <li>不具合の調査・対応のため</li>
+      </ul>
+
+      <h2>3. 第三者提供</h2>
+      <p>法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。</p>
+
+      <h2>4. 外部サービスの利用</h2>
+      <p>本サービスでは、以下の外部サービスを利用しています。各サービスにおける情報の取扱いは、それぞれの提供元のプライバシーポリシーに従います。</p>
+      <ul>
+        <li><strong>Firebase</strong>（Google LLC）… アプリ・ゲームの動作やデータ保存のため</li>
+        <li><strong>Google Search Console</strong>（Google LLC）… Webサイトの検索での表示状況を把握するため</li>
+      </ul>
+      <p>なお、提供するサービスごとに個別のプライバシーポリシーがある場合は、そちらが優先されます。</p>
+
+      <h2>5. お問い合わせ</h2>
+      <p>本ポリシーに関するお問い合わせは <a href={`mailto:${business.email}`}>{business.email}</a> までご連絡ください。</p>
+
+      <p class="date">制定日: 2026年12月20日</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .doc { max-width: 860px; margin: 16px auto 80px; padding: clamp(24px, 5vw, 48px); }
+  .date { text-align: right; color: var(--ink-soft); font-size: 0.9rem; }
+</style>

@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { business, profile } from '../data/site';
+---
+
+<Base title="事業者情報" description={`${business.tradeName}の事業者情報`}>
+  <section class="page-hero container">
+    <h1 class="en">Business</h1>
+    <p class="ja">事業者情報</p>
+  </section>
+
+  <section class="container">
+    <dl class="card table">
+      <div><dt>屋号</dt><dd>{business.tradeName}</dd></div>
+      <div><dt>代表者</dt><dd>{business.representative}（{profile.nameKana}）</dd></div>
+      <div><dt>開業</dt><dd>{business.established}</dd></div>
+      <div><dt>所在地</dt><dd>{business.address}</dd></div>
+      <div>
+        <dt>事業内容</dt>
+        <dd><ul>{business.description.map((d) => <li>{d}</li>)}</ul></dd>
+      </div>
+      <div><dt>連絡先</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd></div>
+      <div>
+        <dt>Web</dt>
+        <dd class="links">{profile.social.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label} ↗</a>)}</dd>
+      </div>
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .table { max-width: 860px; margin: 16px auto 80px; padding: 8px clamp(20px, 4vw, 40px); }
+  .table > div { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 18px 0; border-bottom: 2px dashed #e3e3e3; }
+  .table > div:last-child { border-bottom: 0; }
+  dt { font-weight: 900; }
+  dd { margin: 0; font-weight: 500; }
+  ul { margin: 0; padding-left: 1.2em; }
+  a { color: var(--sky-deep); font-weight: 700; }
+  .links { display: flex; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 520px) { .table > div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

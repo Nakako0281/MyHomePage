@@ -1,0 +1,57 @@
+---
+import { u } from '../../utils/url';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Thumb from '../../components/Thumb.astro';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({ params: { slug: work.id }, props: { work } }));
+}
+
+const { work } = Astro.props;
+const d = work.data;
+const { Content } = await render(work);
+---
+
+<Base title={d.title} description={d.summary}>
+  <article class={`container detail bg-${d.accent}`}>
+    <a href={u('/works/')} class="back">← 実績一覧へ</a>
+    <header>
+      {(d.kind || d.period) && <p class="period">{[d.kind, d.period].filter(Boolean).join(' ・ ')}</p>}
+      <h1>{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+    </header>
+
+    <div class="card cover"><Thumb title={d.title} cover={d.cover} accent={d.accent} fit={d.coverFit} /></div>
+
+    <dl class="card spec">
+      {d.client && <div><dt>クライアント</dt><dd>{d.client}</dd></div>}
+      {d.kind && <div><dt>形態</dt><dd>{d.kind}</dd></div>}
+      {d.period && <div><dt>期間</dt><dd>{d.period}</dd></div>}
+      {d.role && <div><dt>担当</dt><dd>{d.role}</dd></div>}
+      {d.tech.length > 0 && <div><dt>技術</dt><dd class="chips">{d.tech.map((t) => <span class="chip">{t}</span>)}</dd></div>}
+      {d.url && <div><dt>URL</dt><dd><a href={d.url} target="_blank" rel="noopener">{d.url} ↗</a></dd></div>}
+    </dl>
+
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .detail { max-width: 860px; padding: 40px 0 80px; }
+  .back { font-weight: 700; text-decoration: none; color: var(--ink-soft); }
+  .back:hover { color: var(--ink); }
+  header { margin-top: 24px; display: grid; gap: 10px; }
+  .period { font-weight: 700; color: var(--ink-soft); }
+  h1 { font-family: var(--font-pop); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+  .summary { font-weight: 700; }
+  .cover { overflow: hidden; margin-top: 32px; }
+  .cover :global(.thumb) { border-bottom: 0; }
+  .spec { margin: 28px 0 40px; padding: 8px 24px; }
+  .spec div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 2px dashed #e3e3e3; }
+  .spec div:last-child { border-bottom: 0; }
+  dt { font-weight: 900; }
+  dd { margin: 0; }
+  @media (max-width: 520px) { .spec div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

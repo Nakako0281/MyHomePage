@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+
+const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="実績" description="これまでに担当した開発案件の実績一覧です。">
+  <section class="page-hero container">
+    <h1 class="en">Works</h1>
+    <p class="ja">実績 ・ これまでに担当したお仕事</p>
+  </section>
+  <section class="container list">
+    {works.map((w) => <WorkCard work={w} />)}
+  </section>
+  <div class="spacer"></div>
+</Base>
+
+<style>
+  .spacer { height: 80px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; padding-top: 24px; }
+  @media (max-width: 420px) { .spacer { height: 80px; }
+  .list { grid-template-columns: 1fr; } }
+</style>

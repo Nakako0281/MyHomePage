@@ -1,0 +1,29 @@
+---
+import { u } from '../utils/url';
+import type { CollectionEntry } from 'astro:content';
+import Thumb from './Thumb.astro';
+
+interface Props { work: CollectionEntry<'works'> }
+const { work } = Astro.props;
+const d = work.data;
+---
+
+<a href={u(`/works/${work.id}/`)} class={`card work reveal bg-${d.accent}`}>
+  <Thumb title={d.title} cover={d.cover} accent={d.accent} fit={d.coverFit} />
+  <div class="body">
+    {(d.kind || d.period || d.client) && (
+      <p class="meta">{[d.kind, d.period, d.client].filter(Boolean).join(' ・ ')}</p>
+    )}
+    <h3>{d.title}</h3>
+    <p class="summary">{d.summary}</p>
+    {d.tech.length > 0 && <div class="chips">{d.tech.slice(0, 4).map((t) => <span class="chip">{t}</span>)}</div>}
+  </div>
+</a>
+
+<style>
+  .work { overflow: hidden; }
+  .body { padding: 20px 22px 24px; display: grid; gap: 10px; }
+  .meta { font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); }
+  h3 { font-size: 1.2rem; }
+  .summary { font-size: 0.92rem; color: var(--ink-soft); }
+</style>

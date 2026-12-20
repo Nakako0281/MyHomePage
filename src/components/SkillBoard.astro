@@ -1,0 +1,80 @@
+---
+import { skills } from '../data/site';
+const levelLabel = ['', 'さわれる', '実務でつかえる', 'とくい！'];
+---
+
+<div class="board">
+  {
+    skills.map((group) => (
+      <section class={`card group reveal bg-${group.accent}`}>
+        <h3>{group.category}</h3>
+        <ul>
+          {group.items.map((s) => (
+            <li>
+              <span class="name">{s.name}</span>
+              <span class="level" title={levelLabel[s.level]}>
+                {[1, 2, 3].map((n) => <i class={n <= s.level ? 'on' : ''} />)}
+                <span class="visually-hidden">{levelLabel[s.level]}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+<p class="legend">
+  <span><i class="on"></i><i></i><i></i> さわれる</span>
+  <span><i class="on"></i><i class="on"></i><i></i> 実務でつかえる</span>
+  <span><i class="on"></i><i class="on"></i><i class="on"></i> とくい！</span>
+</p>
+
+<style>
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .group { overflow: hidden; }
+  @media (max-width: 900px) { .board { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .board { grid-template-columns: 1fr; } }
+  h3 {
+    font-family: var(--font-pop);
+    font-size: 1.1rem;
+    padding: 12px 20px;
+    background: var(--accent);
+    border-bottom: var(--line);
+  }
+  ul { list-style: none; margin: 0; padding: 10px 20px 16px; }
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 2px dashed #e3e3e3;
+  }
+  li:last-child { border-bottom: 0; }
+  .name { font-weight: 700; }
+  .level, .legend span { display: inline-flex; gap: 3px; align-items: center; }
+  i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--white);
+  }
+  i.on { background: var(--accent, var(--yellow)); }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .legend span { gap: 3px; }
+  .legend span i:last-of-type { margin-right: 6px; }
+  .legend i.on { background: var(--yellow); }
+</style>

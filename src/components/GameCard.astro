@@ -1,0 +1,54 @@
+---
+import { u } from '../utils/url';
+import type { CollectionEntry } from 'astro:content';
+import Thumb from './Thumb.astro';
+
+interface Props { game: CollectionEntry<'games'> }
+const { game } = Astro.props;
+const d = game.data;
+const statusLabel = { released: 'PLAY NOW!', developing: 'IN DEVELOPMENT', prototype: 'PROTOTYPE' }[d.status];
+---
+
+<a href={u(`/games/${game.id}/`)} class={`card game reveal bg-${d.accent}`}>
+  <div class="screen">
+    <Thumb title={d.title} cover={d.cover} accent={d.accent} fit={d.coverFit} pixel />
+    <span class={`status ${d.status}`}>{statusLabel}</span>
+  </div>
+  <div class="body">
+    <p class="genre">{d.genre}</p>
+    <h3>{d.title}</h3>
+    <p class="catch">{d.catchcopy}</p>
+    <div class="chips">{d.platforms.map((p) => <span class="chip">{p}</span>)}</div>
+    <span class="press">▶ PRESS START</span>
+  </div>
+</a>
+
+<style>
+  .game { overflow: hidden; }
+  .screen { position: relative; }
+  .status {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    font-family: var(--font-pixel);
+    font-size: 0.78rem;
+    padding: 2px 10px;
+    background: var(--ink);
+    color: var(--yellow);
+    border-radius: 6px;
+  }
+  .status.developing { color: var(--mint); }
+  .status.prototype { color: var(--pink); }
+  .body { padding: 18px 22px 22px; display: grid; gap: 8px; }
+  .genre { font-family: var(--font-pixel); font-size: 0.85rem; color: var(--ink-soft); }
+  h3 { font-size: 1.25rem; }
+  .catch { font-size: 0.92rem; color: var(--ink-soft); }
+  .press {
+    margin-top: 6px;
+    font-family: var(--font-pixel);
+    font-size: 0.9rem;
+    color: var(--sky-deep);
+  }
+  .game:hover .press { animation: blink 0.8s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>

@@ -1,0 +1,85 @@
+---
+import { profile } from '../data/site';
+
+const accents = ['sky', 'pink', 'mint', 'yellow', 'orange', 'purple'];
+const links = [
+  { label: 'Email', value: profile.email, url: `mailto:${profile.email}` },
+  ...profile.social.map((s) => ({
+    label: s.label,
+    value: s.url.replace(/^https?:\/\//, '').replace(/\/$/, ''),
+    url: s.url,
+  })),
+];
+---
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title bg-orange">
+        <span class="en">Contact</span>
+        <span class="ja">連絡先</span>
+      </h2>
+    </div>
+    <ul class="links">
+      {
+        links.map((l, i) => (
+          <li>
+            <a
+              href={l.url}
+              class={`card link reveal bg-${accents[i % accents.length]}`}
+              target={l.url.startsWith('mailto:') ? undefined : '_blank'}
+              rel={l.url.startsWith('mailto:') ? undefined : 'noopener'}
+            >
+              <span class="label">{l.label}</span>
+              <span class="value">{l.value}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .link {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding: 18px 52px 18px 22px;
+    border-left: 14px solid var(--accent);
+  }
+  .label { font-family: var(--font-pop); font-size: 1.15rem; }
+  .value {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .arrow {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    font-weight: 900;
+    background: var(--accent);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    transition: rotate 0.2s ease;
+  }
+  .link:hover .arrow { rotate: 45deg; }
+</style>

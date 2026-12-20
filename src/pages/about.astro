@@ -1,0 +1,90 @@
+---
+import { u } from '../utils/url';
+import Base from '../layouts/Base.astro';
+import SkillBoard from '../components/SkillBoard.astro';
+import { profile, career } from '../data/site';
+---
+
+<Base title="プロフィール" description={`${profile.handle}（${profile.nameEn}）のプロフィール・経歴・スキルセット`}>
+  <section class="page-hero container">
+    <h1 class="en">About</h1>
+    <p class="ja">プロフィール</p>
+  </section>
+
+  <section class="container intro card reveal">
+    <img src={u('/icon.jpg')} alt={`${profile.handle}のアイコン`} width="200" height="200" />
+    <div class="text">
+      <p class="name">{profile.handle}<span>{profile.nameEn}</span></p>
+      <p class="title">{profile.title}</p>
+      <div class="body">
+        {profile.intro.map((t) => <p>{t}</p>)}
+      </div>
+      <dl class="facts">
+        <div><dt>拠点</dt><dd>{profile.location}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head">
+      <h2 class="section-title bg-orange"><span class="en">Career</span><span class="ja">経歴</span></h2>
+    </div>
+    <ol class="timeline">
+      {
+        career.map((c) => (
+          <li class="reveal">
+            <span class="period">{c.period}</span>
+            <div class="card item">
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section container" style="padding-top:0">
+    <div class="section-head">
+      <h2 class="section-title bg-sky"><span class="en">Skills</span><span class="ja">スキルセット</span></h2>
+    </div>
+    <SkillBoard />
+  </section>
+
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: clamp(24px, 5vw, 48px);
+    margin-top: 16px;
+  }
+  .intro img { width: 200px; height: 200px; border-radius: 50%; border: var(--line); box-shadow: var(--shadow-sm); }
+  .name { font-family: var(--font-pop); font-size: 2rem; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .name span { font-family: var(--font-body); font-size: 1rem; font-weight: 700; color: var(--ink-soft); }
+  .title { font-weight: 900; color: var(--sky-deep); }
+  .body { margin-top: 16px; display: grid; gap: 8px; }
+  .facts { margin: 20px 0 0; display: grid; gap: 6px; }
+  .facts div { display: flex; gap: 14px; }
+  dt { font-weight: 900; padding: 0 12px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; font-size: 0.85rem; height: fit-content; }
+  dd { margin: 0; font-weight: 700; }
+  @media (max-width: 720px) {
+    .intro { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .name, .facts div { justify-content: center; }
+  }
+
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; display: grid; gap: 24px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 4px; background: var(--ink); border-radius: 4px; }
+  .timeline li { position: relative; display: grid; gap: 8px; }
+  .timeline li::before {
+    content: ''; position: absolute; left: -28px; top: 4px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--orange); border: var(--line);
+  }
+  .period { font-family: var(--font-pop); font-size: 0.95rem; }
+  .item { padding: 18px 22px; }
+  .item h3 { font-size: 1.1rem; }
+  .item p { color: var(--ink-soft); font-size: 0.95rem; margin-top: 4px; }
+</style>

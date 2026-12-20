@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+
+const games = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="ゲーム" description="個人で開発・リリースしたゲームの紹介です。">
+  <section class="page-hero container">
+    <h1 class="en pixel">GAMES</h1>
+    <p class="ja">つくったゲーム ・ 個人開発の作品たち</p>
+  </section>
+  <section class="container list">
+    {games.map((g) => <GameCard game={g} />)}
+  </section>
+</Base>
+
+<style>
+  .pixel { font-family: var(--font-pixel); letter-spacing: 0.08em; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; padding: 24px 0 80px; }
+  @media (max-width: 420px) { .list { grid-template-columns: 1fr; } }
+</style>

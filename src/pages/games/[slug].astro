@@ -1,0 +1,68 @@
+---
+import { u } from '../../utils/url';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Thumb from '../../components/Thumb.astro';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({ params: { slug: game.id }, props: { game } }));
+}
+
+const { game } = Astro.props;
+const d = game.data;
+const { Content } = await render(game);
+const statusLabel = { released: '公開中', developing: '開発中', prototype: 'プロトタイプ' }[d.status];
+---
+
+<Base title={d.title} description={d.catchcopy}>
+  <article class={`container detail bg-${d.accent}`}>
+    <a href={u('/games/')} class="back">← ゲーム一覧へ</a>
+    <header>
+      <p class="genre">{d.genre} ・ {statusLabel}</p>
+      <h1>{d.title}</h1>
+      <p class="catch">{d.catchcopy}</p>
+    </header>
+
+    <div class="card cover"><Thumb title={d.title} cover={d.cover} accent={d.accent} fit={d.coverFit} pixel /></div>
+
+    {
+      d.links.length > 0 && (
+        <div class="links">
+          {d.links.map((l) => (
+            <a href={l.url} class="btn" target="_blank" rel="noopener">
+              {l.label} <span class="arrow">↗</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    <dl class="card spec">
+      <div><dt>対応機種</dt><dd class="chips">{d.platforms.map((p) => <span class="chip">{p}</span>)}</dd></div>
+      {d.releaseDate && <div><dt>リリース</dt><dd>{d.releaseDate}</dd></div>}
+      <div><dt>使用技術</dt><dd class="chips">{d.tech.map((t) => <span class="chip">{t}</span>)}</dd></div>
+    </dl>
+
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .detail { max-width: 860px; padding: 40px 0 80px; }
+  .back { font-weight: 700; text-decoration: none; color: var(--ink-soft); }
+  .back:hover { color: var(--ink); }
+  header { margin-top: 24px; display: grid; gap: 10px; }
+  .genre { font-family: var(--font-pixel); color: var(--ink-soft); }
+  h1 { font-family: var(--font-pop); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+  .catch { font-weight: 700; }
+  .cover { overflow: hidden; margin-top: 32px; }
+  .cover :global(.thumb) { border-bottom: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .spec { margin: 28px 0 40px; padding: 8px 24px; }
+  .spec div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 2px dashed #e3e3e3; }
+  .spec div:last-child { border-bottom: 0; }
+  dt { font-weight: 900; }
+  dd { margin: 0; }
+  @media (max-width: 520px) { .spec div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

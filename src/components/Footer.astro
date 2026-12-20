@@ -1,0 +1,78 @@
+---
+import { u } from '../utils/url';
+import { profile, business } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path vector-effect="non-scaling-stroke" d="M0 30 Q 60 0 120 30 T 240 30 T 360 30 T 480 30 T 600 30 T 720 30 T 840 30 T 960 30 T 1080 30 T 1200 30 T 1320 30 T 1440 30 V60 H0 Z" />
+  </svg>
+  <div class="body">
+    <div class="container grid">
+      <div class="brand">
+        <img src={u('/icon.jpg')} alt="" width="72" height="72" />
+        <div>
+          <p class="trade">{business.tradeName}</p>
+          <p class="name">{profile.handle} / {profile.title}</p>
+        </div>
+      </div>
+
+      <nav aria-label="フッター">
+        <ul>
+          <li><a href={u('/works/')}>実績</a></li>
+          <li><a href={u('/games/')}>ゲーム</a></li>
+          <li><a href={u('/about/')}>プロフィール</a></li>
+          <li><a href={u('/#contact')}>連絡先</a></li>
+          <li><a href={u('/business/')}>事業者情報</a></li>
+          <li><a href={u('/privacy/')}>プライバシーポリシー</a></li>
+        </ul>
+        <ul class="social">
+          {profile.social.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label} ↗</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <p class="copy">© {year} {business.tradeName}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: 40px; }
+  .wave { display: block; width: 100%; height: 40px; }
+  .wave path { fill: var(--sky); stroke: var(--ink); stroke-width: 3; }
+  .body {
+    background: var(--sky);
+    margin-top: -2px;
+    padding: 40px 0 24px;
+  }
+  .grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { border-radius: 50%; border: var(--line); background: var(--white); }
+  .trade { font-family: var(--font-pop); font-size: 1.3rem; }
+  .name { font-size: 0.85rem; font-weight: 700; }
+  nav { display: grid; gap: 12px; }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .social { font-size: 0.85rem; }
+  .copy {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+</style>

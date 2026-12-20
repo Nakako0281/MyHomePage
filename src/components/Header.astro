@@ -1,0 +1,161 @@
+---
+import { u } from '../utils/url';
+import { profile } from '../data/site';
+
+const nav = [
+  { href: '/works/', label: 'Works', ja: '実績' },
+  { href: '/games/', label: 'Games', ja: 'ゲーム' },
+  { href: '/about/', label: 'About', ja: 'プロフィール' },
+  { href: '/business/', label: 'Business', ja: '事業者情報' },
+  { href: '/#contact', label: 'Contact', ja: '連絡先' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a href={u('/')} class="logo" aria-label="トップへ">
+      <img src={u('/icon.jpg')} alt="" width="44" height="44" />
+      <span class="logo-text">
+        <span class="handle">{profile.handle}</span>
+        <span class="sub">Freelance Engineer</span>
+      </span>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="visually-hidden">メニュー</span>
+    </button>
+
+    <nav aria-label="メイン" id="site-nav">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={u(item.href)} aria-current={item.href.startsWith('/#') ? undefined : path.startsWith(u(item.href)) ? 'page' : undefined}>
+                <span class="en">{item.label}</span>
+                <span class="ja">{item.ja}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const header = document.querySelector('.site-header');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    header?.classList.toggle('is-open', open);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: var(--line);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 76px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: var(--line);
+    transition: transform 0.3s ease;
+  }
+  .logo:hover img { transform: rotate(-12deg) scale(1.06); }
+  .logo-text { display: grid; line-height: 1.15; }
+  .handle { font-family: var(--font-pop); font-size: 1.35rem; }
+  .sub { font-size: 0.7rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.06em; }
+
+  nav { display: flex; align-items: center; gap: 12px; }
+  ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  ul a {
+    display: grid;
+    justify-items: center;
+    padding: 6px 14px;
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  ul a:hover,
+  ul a[aria-current='page'] {
+    background: var(--sky-pale);
+    border-color: var(--ink);
+  }
+  .en { font-family: var(--font-pop); font-size: 0.95rem; }
+  .ja { font-size: 0.65rem; font-weight: 700; color: var(--ink-soft); }
+
+  .menu-btn { display: none; }
+
+  @media (max-width: 860px) {
+    .inner { min-height: 68px; }
+    .menu-btn {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      background: var(--yellow);
+      border: var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+    .bars { display: grid; gap: 5px; }
+    .bars i { display: block; width: 22px; height: 3px; background: var(--ink); border-radius: 3px; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .is-open .bars i:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .is-open .bars i:nth-child(2) { opacity: 0; }
+    .is-open .bars i:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      padding: 20px;
+      background: var(--paper);
+      border-bottom: var(--line);
+    }
+    .is-open nav { display: flex; }
+    ul { flex-direction: column; gap: 8px; }
+    ul a {
+      grid-template-columns: auto 1fr;
+      justify-items: start;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--white);
+      border-color: var(--ink);
+      border-radius: 14px;
+    }
+    .en { font-size: 1.15rem; }
+    .ja { font-size: 0.8rem; }
+  }
+</style>
