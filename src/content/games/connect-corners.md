@@ -2,7 +2,7 @@
 title: Connect Corners（コネクト・コーナーズ）
 catchcopy: 角をつなげて、一番多くポイントを獲得した人が勝ち！かわいいキャラクターたちが対戦する陣取りパズル。
 genre: 陣取りパズル / 対戦
-platforms: [ブラウザ]
+platforms: [PC（デスクトップ向け）]
 status: released
 releaseDate: "2025"
 tech: [Next.js, TypeScript, Tailwind CSS, Framer Motion, PeerJS]
@@ -15,6 +15,8 @@ accent: purple
 order: 1
 featured: true
 ---
+
+> **💻 デスクトップ向けのゲームです。** マウスでの操作（右クリックでピースを回転など）を前提にしているので、PCのブラウザで遊んでください。
 
 ## どんなゲーム？
 
@@ -30,4 +32,4 @@ featured: true
 
 ## こだわったところ
 
-キャラクターごとに性格とスペシャルピースの形を考えて、選ぶ楽しさと戦略の幅を両立させました。Framer Motion でアニメーションを付け、PCでもスマホでも気持ちよく遊べるようにしています。
+キャラクターごとに性格とスペシャルピースの形を考えて、選ぶ楽しさと戦略の幅を両立させました。Framer Motion でアニメーションを付け、PCのブラウザで気持ちよく遊べるようにしています。
