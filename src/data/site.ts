@@ -60,6 +60,7 @@ export const skills = [
     items: [
       { name: 'Python / FastAPI', level: 2 },
       { name: 'Java', level: 2 },
+      { name: 'PHP / Laravel', level: 2 },
       { name: 'Firebase', level: 2 },
       { name: 'Cloudflare', level: 1 },
     ],
@@ -95,5 +96,5 @@ export const career = [
 ];
 
 export const marquee = [
-  'React', 'TypeScript', 'Next.js', 'Astro', 'Python', 'FastAPI', 'Java', 'Firebase', 'Cloudflare', 'Game Dev', 'Generative AI',
+  'React', 'TypeScript', 'Next.js', 'Astro', 'Python', 'FastAPI', 'Java', 'Laravel', 'Firebase', 'Cloudflare', 'Game Dev', 'Generative AI',
 ];

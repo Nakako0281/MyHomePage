@@ -24,7 +24,9 @@ const ogImage = new URL(u('/icon.jpg'), Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={u('/icon.jpg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={u('/favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={u('/favicon.png')} />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
